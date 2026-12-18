@@ -1,8 +1,10 @@
 # MAGFest Alt Control Jam Launcher
 
-Being developped in openFrameworks 0.9.8 using Visual Studio 2015
+Being developped in openFrameworks 0.9.8 using Visual Studio 2015 (Visual Studio 2019 also seems ok)
 
 Instructions for building the controller are on the jam page.
+
+2027 jam info & games: https://itch.io/jam/get-tilted
 
 2026 jam info & games: https://itch.io/jam/flip-out
 2026 Controller code: https://code.emma.coop/andy/hardware_jam_2026_arduino
@@ -21,6 +23,8 @@ The whole thing is Windows only. Sorry.
 This whole launcher is a direct descendent of the Dream Boxxx launcher I wrote years ago. Info about that here: https://arcadecommons.org/games/dreamboxxx/
 That's why tons of stuff in this project is called "dreamlauncher"
 
+This launcher is intended to be displayed at 1920x1080. You may need to adjust the scale of things for other display sizes.
+
 
 # Install 
 
@@ -31,6 +35,8 @@ This setup requires [AutoHotkey 1](https://www.autohotkey.com/) (not AutoHotkey 
 I also included an installer for [Notepad++](https://notepad-plus-plus.org/). You need some type of simple text editor and god help you if you're using Notepad.
 
 # Teensy code
+
+TODO: put the 2027 code here and have it live in one place
 
 The arduino code for the teensy in the console lives in hardware_jam_2026_console
 
@@ -62,7 +68,14 @@ The launcher is dream_launcher.exe. This is because the software was originally 
 
 # AutoHotkey
 
+
 The reset works via AutoHotkey. AutoHotkey is an automation tool for windows.
+
+Grab the AutoHotKeyScript here: https://github.com/andymasteroffish/mag_alt_ctrl_jam_launcher_ahk
+
+The AHK file in this repo is out of date.
+
+TODO: REMOVE THE REST OF THIS SECTION
 
 Open the auto_launch.ahk script in a text editor (double clicking it will just run the script) and set the path to the launcher. This will be specific to where you put it on your computer.
 
@@ -74,8 +87,7 @@ Please note that if the script is running, pressing the reset key will close eve
 
 The best thing to do is to have the AutoHotkey script launch on startup.
 
-If you want some help setting up a windows computer to launch a game automatically and not get bogged down in updates and other aggravating things that windows tends to do, I have a guide: https://www.tumblr.com/andymakesgames/775682484969029632/setting-up-a-windows-11-computer-as-a-permanent?source=share
-
+If you want some help setting up a windows computer to launch a game automatically and not get bogged down in updates and other aggravating things that windows tends to do, I have a guide: https://emma.coop/blog/setting-up-a-windows-11-computer-as-a-permanent-installation/
 
 # Desktop
 
@@ -96,12 +108,18 @@ BACKSPACE : 8
 RETURN : 13
 SPACE : 32
 
+# Old Commmits
+
+2026 - Lever Up: https://github.com/andymasteroffish/mag_alt_ctrl_jam_launcher/commit/e3e016563f9185020d77c831646629fa9b731730
 
 # Jam Credits
 
 Here are the folks who brought you Lever Up:
 * Matt Lepage
-* Socks Magocs
-* Scott M
 * Andy Wallace
+* Liz M
+* josephalopod
+* Socks Magocs
 * Ryan Wagahoff
+* Matt Fry
+* Josh Simonds

@@ -135,10 +135,10 @@ void ofApp::loadXML() {
 
 	bottomMessageText = xml.getValue<string>("BOTTOM_MESSAGE");
 
-	string logo_path = "images/" + xml.getValue<string>("LOGO_IMG");
+	string logo_path = "ui_images/" + xml.getValue<string>("LOGO_IMG");
 	logo.load(logo_path);
 
-	string logo_path2 = "images/" + xml.getValue<string>("LOGO_IMG_2");
+	string logo_path2 = "ui_images/" + xml.getValue<string>("LOGO_IMG_2");
 	logo2.load(logo_path2);
 
 	//keys
