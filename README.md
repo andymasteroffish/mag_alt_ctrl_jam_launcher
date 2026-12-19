@@ -30,15 +30,16 @@ This launcher is intended to be displayed at 1920x1080. You may need to adjust t
 
 Open up files_to_install and instal them. You might not need them but then again you might! What's the harm?
 
-This setup requires [AutoHotkey 1](https://www.autohotkey.com/) (not AutoHotkey 2, which is the first download on their site). I have included an installer for AutoHotkey 1.1.37 which I have confirmed works.
+This setup requires [AutoHotkey](https://www.autohotkey.com/). Check the [AutoHotKey repo](https://github.com/andymasteroffish/mag_alt_ctrl_jam_launcher_ahk) for the project to figure out which version you want.
 
 I also included an installer for [Notepad++](https://notepad-plus-plus.org/). You need some type of simple text editor and god help you if you're using Notepad.
 
-# Teensy code
+# Arduino code
 
-TODO: put the 2027 code here and have it live in one place
+Starting with 2026, the arduino code for the console is included in the folder. This generally includes the game controls and the launcher controls on a single device.
 
-The arduino code for the teensy in the console lives in hardware_jam_2026_console
+* 2026 uses a teensy.
+* 2027 uses the circuit playground
 
 # Games
 
@@ -73,7 +74,7 @@ The reset works via AutoHotkey. AutoHotkey is an automation tool for windows.
 
 Grab the AutoHotKeyScript here: https://github.com/andymasteroffish/mag_alt_ctrl_jam_launcher_ahk
 
-The AHK file in this repo is out of date.
+The 2026 AHK file in this repo is out of date, but I'm keeping it here for archival purposes.
 
 TODO: REMOVE THE REST OF THIS SECTION
 

@@ -6,8 +6,6 @@ void ofApp::setup(){
 	ofBackground(255, 180, 180);
 	ofEnableAlphaBlending();
 
-	cout << "LEVER UP!" << endl;
-
 	ofDirectory games_dir = ofDirectory("games");
 	games_folder_path = games_dir.getAbsolutePath();
 	//cout << games_folder_path << endl;
@@ -192,6 +190,8 @@ void ofApp::loadXML() {
 	xml.setToParent();
 	xml.setToParent();
 
+	confirm_with_click = xml.getValue<string>("CONFIRM_WITH_CLICK") == "TRUE";
+	
 	/*cout << "OF_KEY_UP :" << OF_KEY_UP << endl;
 	cout << "OF_KEY_DOWN :" << OF_KEY_DOWN << endl;
 	cout << "OF_KEY_LEFT :" << OF_KEY_LEFT << endl;
@@ -308,10 +308,6 @@ void ofApp::draw(){
 	ofRotate(-ofMap(sin(ofGetElapsedTimef()), -1, 1, -10, -25));
 	logo2.draw(-logo2.getWidth() / 2, -logo2.getHeight() / 2);
 	ofPopMatrix();
-	
-
-	
-
 
 	//top text
 	ofSetHexColor(selectTextColHex);
@@ -458,19 +454,8 @@ void ofApp::keyPressed(int key) {
 	bool confirm_pressed = false;
 	for (int i = 0; i < confirm_keys.size(); i++)	if (key == confirm_keys[i]) confirm_pressed = true;
 
-	//all player buttons act as selections
-	if(confirm_pressed & canSelectGame){
-		if (info[curSelection].is_general_info == false) {
-			cout << "launch " << info[curSelection].titleText << endl;
-			selectSound.play();
-			if (info[curSelection].isWeb) {
-				//ofToggleFullscreen();
-				launchWeb(info[curSelection].executablePath);
-			}
-			else {
-				launchExe(info[curSelection].executablePath, info[curSelection].executableParams);
-			}
-		}
+	if (confirm_pressed) {
+		attempt_launch_game();
 	}
 
 	//testing. should this be removed?
@@ -498,7 +483,9 @@ void ofApp::mouseDragged(int x, int y, int button){
 
 //--------------------------------------------------------------
 void ofApp::mousePressed(int x, int y, int button){
-
+	if (confirm_with_click && (button == 0 || button == 2)) {
+		attempt_launch_game();
+	}
 }
 
 //--------------------------------------------------------------
@@ -531,6 +518,22 @@ void ofApp::dragEvent(ofDragInfo dragInfo){
 
 }
 
+//--------------------------------------------------------------
+void ofApp::attempt_launch_game() {
+	if (canSelectGame) {
+		if (info[curSelection].is_general_info == false) {
+			cout << "launch " << info[curSelection].titleText << endl;
+			selectSound.play();
+			if (info[curSelection].isWeb) {
+				//ofToggleFullscreen();
+				launchWeb(info[curSelection].executablePath);
+			}
+			else {
+				launchExe(info[curSelection].executablePath, info[curSelection].executableParams);
+			}
+		}
+	}
+}
 //--------------------------------------------------------------
 void ofApp::launchExe(string _path, string params) {
 	if (isFullScreened()) {

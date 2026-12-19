@@ -10,7 +10,7 @@
 
 void Background::setup(){
     
-    barPic.load("bg_bar.png");
+    barPic.load("ui_images/bg_bar.png");
     
     //http://www.colourlovers.com/palette/1250813/Pastel_Rainbow
    /* colors.push_back( ofColor(255,171,171));
@@ -77,7 +77,7 @@ void Background::draw(){
         //cout<<"y "<<curY<<"  extra "<<extraSpacing<<"  final "<<thisY<<endl;
         
         ofSetColor(colors[curCol]);
-        barPic.draw(0, thisY);
+        barPic.draw(0, thisY, ofGetWidth(), barPic.getHeight());
         
         curCol ++;
         if (curCol >= colors.size()){

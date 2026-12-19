@@ -31,7 +31,9 @@ void GameIcon::draw(int outlineColHex) {
 	ofTranslate(pos.x, pos.y);
 	ofScale(scale, scale);
 	ofSetColor(255, alpha);
-	iconPic.draw(-icon_w / 2, -icon_h / 2, icon_w, icon_h);
+	if (iconPic.isAllocated()) {
+		iconPic.draw(-icon_w / 2, -icon_h / 2, icon_w, icon_h);
+	}
 
 	//outline
 	int outlineSize = 3;

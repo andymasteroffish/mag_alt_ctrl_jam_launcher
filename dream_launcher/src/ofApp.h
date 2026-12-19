@@ -33,6 +33,7 @@ class ofApp : public ofBaseApp{
 		void dragEvent(ofDragInfo dragInfo);
 		void gotMessage(ofMessage msg);
 
+		void attempt_launch_game();
 		void launchExe(string _path, string params);
 		void launchWeb(string url);
 
@@ -87,4 +88,6 @@ class ofApp : public ofBaseApp{
 		vector<int> confirm_keys;
 		vector<int> left_keys;
 		vector<int> right_keys;
+
+		bool confirm_with_click;
 };

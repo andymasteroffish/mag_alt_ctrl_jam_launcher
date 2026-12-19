@@ -12,7 +12,7 @@
 		<TITLE>Tipping Points</TITLE>
 		<CREDITS>by Gramfors</CREDITS>
 		<INFO>Tip. Tilt. Raise. Lower. Expand. Contract. Collect.</INFO>
-		<EXE_PATH>/up-to-go-down.exe</EXE_PATH>
+		<EXE_PATH>/tipping-points.exe</EXE_PATH>
 		<IS_WEB>FALSE</IS_WEB>
 		<ICON>tipping_points_icon.png</ICON>
 		<SCREENSHOT>tipping_points.png</SCREENSHOT>
@@ -25,7 +25,7 @@ leftt button is ... wait no... tringle is lefffoot ... hex is ~hic~ ....rrrrighf
 tilllt it ... leff'n righht to step.
 
 bum badum bum bum~~~hic~</INFO>
-		<EXE_PATH>/FiveLightsAtDebbiesExe/FiveLightsAtDebbies.exe</EXE_PATH>
+		<EXE_PATH>/toe the line_alt-ctrl.exe</EXE_PATH>
 		<IS_WEB>FALSE</IS_WEB>
 		<ICON>toe_the_line_icon.png</ICON>
 		<SCREENSHOT>toe_the_line.png</SCREENSHOT>
@@ -35,12 +35,21 @@ bum badum bum bum~~~hic~</INFO>
 		<TITLE>Pizza Time</TITLE>
 		<CREDITS>by josephalopod</CREDITS>
 		<INFO>You were on your way to deliver 10 beautiful pizzas in under 30 minutes, but oh geez, you made a real mess of things. Get all the toppings back on the pizzas and deliver them to the customer before time runs out.</INFO>
-		<EXE_PATH>/shape-and-bake.exe</EXE_PATH>
+		<EXE_PATH>/PizzaTime.exe</EXE_PATH>
 		<IS_WEB>FALSE</IS_WEB>
 		<ICON>pizza_time_icon.png</ICON>
 		<SCREENSHOT>pizza_time.png</SCREENSHOT>
 	</GAME>
 	<GAME>
+		<TITLE>Rekilter</TITLE>
+		<CREDITS>by running jump</CREDITS>
+		<INFO>A time-stopping marble tilt puzzle game by Walt Mitchell</INFO>
+		<EXE_PATH>/Rekilter/Rekilter.exe</EXE_PATH>
+		<IS_WEB>FALSE</IS_WEB>
+		<ICON>rekilter_icon.png</ICON>
+		<SCREENSHOT>rekilter.png</SCREENSHOT>
+	</GAME>
+		<GAME>
 		<TITLE>blank</TITLE>
 		<CREDITS>by </CREDITS>
 		<INFO>Just a game.</INFO>

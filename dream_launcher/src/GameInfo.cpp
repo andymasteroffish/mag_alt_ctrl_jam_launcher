@@ -41,7 +41,9 @@ void GameInfo::draw(float alpha, int titleColHex, int textColHex, int outlineCol
 
 		//drawing the screenshot
 		ofSetColor(255, alpha);
-		screenshot.draw(screenShotX, screenShotY, screenshotW, screenshotH);
+		if (screenshot.isAllocated()) {
+			screenshot.draw(screenShotX, screenShotY, screenshotW, screenshotH);
+		}
 
 		//outline
 		ofColor outlineCol;
