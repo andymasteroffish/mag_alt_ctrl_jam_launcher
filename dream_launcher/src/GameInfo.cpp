@@ -23,20 +23,20 @@ void GameInfo::draw(float alpha, int titleColHex, int textColHex, int outlineCol
 	//float screenshotH = 540;
 
 	//float borderPaddingX = 100;
-	float textStartY = ofGetHeight() * textStartYPrc;
+	float textStartY = SCREEN_H * textStartYPrc;
 
 	
 
-	float textW = ofGetWidth() * textWPrc;
-	float textX = ofGetWidth() * textXPrc;
+	float textW = SCREEN_W * textWPrc;
+	float textX = SCREEN_W * textXPrc;
 
 	//games
 	if (!is_general_info) {
 		float ratio = (float)screenshot.getHeight() / (float)screenshot.getWidth();
 		float screenshotH = screenshotW * ratio;
 
-		float screenShotX = ofGetWidth() * screenshotXPrc - screenshotW/2 ;
-		float screenShotY = ofGetHeight() * screenshotYPrc - screenshotH/2;
+		float screenShotX = SCREEN_W * screenshotXPrc - screenshotW/2 ;
+		float screenShotY = SCREEN_H * screenshotYPrc - screenshotH/2;
 
 
 		//drawing the screenshot
@@ -69,7 +69,7 @@ void GameInfo::draw(float alpha, int titleColHex, int textColHex, int outlineCol
 		float titleHeight = titleFont->draw(titleText, textX, titleY, textW);
 
 		//by line
-		float byY = titleY + titleHeight + ofGetHeight() * textByLineYSpacingPrc;
+		float byY = titleY + titleHeight + SCREEN_H * textByLineYSpacingPrc;
 		float byLineHeight = byLineFont->draw(byLineText, textX, byY, textW);
 
 		//info
@@ -77,7 +77,7 @@ void GameInfo::draw(float alpha, int titleColHex, int textColHex, int outlineCol
 		infoCol.setHex(textColHex);
 		infoCol.a = alpha;
 		ofSetColor(infoCol);
-		float infoY = byY + byLineHeight + ofGetHeight() * textInfoYSpacingPrc;
+		float infoY = byY + byLineHeight + SCREEN_H * textInfoYSpacingPrc;
 		infoFont->draw(infoText, textX, infoY, textW);
 	}
 	//the special general info page is just text
@@ -86,12 +86,12 @@ void GameInfo::draw(float alpha, int titleColHex, int textColHex, int outlineCol
 		//image only
 		if (show_image_for_general_info) {
 			ofSetColor(255, alpha);
-			float screenshotH = ofGetHeight();
+			float screenshotH = SCREEN_H;
 			float screenShotY = 0;
 			//screenshotH = screenshot.getHeight();
 			float screenshotW = screenshotH * ((float)screenshot.getWidth() / (float)screenshot.getHeight());
-			float screenShotX = ofGetWidth() / 2 - screenshotW / 2;
-			//screenshotW = ofGetWidth() - screenShotX * 2;
+			float screenShotX = SCREEN_W / 2 - screenshotW / 2;
+			//screenshotW = SCREEN_W - screenShotX * 2;
 			screenshot.draw(screenShotX, screenShotY, screenshotW, screenshotH);
 		}
 		//text only
@@ -101,7 +101,7 @@ void GameInfo::draw(float alpha, int titleColHex, int textColHex, int outlineCol
 			infoCol.a = alpha;
 			ofSetColor(infoCol);
 			float infoY = textStartY + titleFont->lineHeight;
-			infoFont->draw(infoText, screenShotX, infoY, ofGetWidth() - screenShotX * 2);
+			infoFont->draw(infoText, screenShotX, infoY, SCREEN_W - screenShotX * 2);
 		}*/
 	}
 	

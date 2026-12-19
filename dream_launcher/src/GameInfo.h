@@ -2,6 +2,7 @@
 
 #include "ofMain.h"
 #include "BounceText.h"
+#include "BasicInfo.h"
 
 class GameInfo {
 public:

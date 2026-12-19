@@ -294,16 +294,27 @@ void ofApp::update(){
 //--------------------------------------------------------------
 void ofApp::draw(){
 
+	//background
+	background.draw();
+
+	float overall_draw_scale = (float)ofGetWidth() / (float)SCREEN_W;
+	float new_window_w = ((float)SCREEN_W * overall_draw_scale);
+	float new_window_h = ((float)SCREEN_H * overall_draw_scale);
+	float letter_box_h = (ofGetHeight() - new_window_h) / 2.0f;
+
+	ofPushMatrix();	//start scale_matrix
+	ofTranslate(0, letter_box_h);
+	ofScale(overall_draw_scale, overall_draw_scale);
+
 	ofColor bottomTextCol;
 	bottomTextCol.setHex(bottomTextColHex);
 
-	//background
-	background.draw();
+
 	
 	//logo - right
 	ofSetColor(bottomTextCol);
 	ofPushMatrix();
-	ofTranslate(ofGetWidth() * logoPos2.x, ofGetHeight() * logoPos2.y);
+	ofTranslate(SCREEN_W * logoPos2.x, SCREEN_H * logoPos2.y);
 	ofScale(logoScale2, logoScale2);
 	ofRotate(-ofMap(sin(ofGetElapsedTimef()), -1, 1, -10, -25));
 	logo2.draw(-logo2.getWidth() / 2, -logo2.getHeight() / 2);
@@ -311,7 +322,7 @@ void ofApp::draw(){
 
 	//top text
 	ofSetHexColor(selectTextColHex);
-	topText.draw(ofGetWidth() / 2, ofGetHeight() * selectGameY);
+	topText.draw(SCREEN_W / 2, SCREEN_H * selectGameY);
 
 	//icons
 	for (int i = 0; i < icons.size(); i++) {
@@ -344,7 +355,7 @@ void ofApp::draw(){
 	//logo - left
 	ofSetColor(bottomTextCol);
 	ofPushMatrix();
-	ofTranslate(ofGetWidth() * logoPos.x, ofGetHeight() * logoPos.y);
+	ofTranslate(SCREEN_W * logoPos.x, SCREEN_H * logoPos.y);
 	ofScale(logoScale, logoScale);
 	ofRotate( ofMap( sin(ofGetElapsedTimef()), -1, 1, -10, -25) );
 	logo.draw(-logo.getWidth() / 2, -logo.getHeight() / 2);
@@ -353,7 +364,14 @@ void ofApp::draw(){
 	//info
 	//ofSetHexColor(bottomTextColHex);
 	float bottom_text_w = bottomInfoFont.stringWidth(bottomMessageText);
-	bottomInfoFont.drawString(bottomMessageText, ofGetWidth() * bottomTextPos.x - bottom_text_w/2, ofGetHeight() * bottomTextPos.y);
+	bottomInfoFont.drawString(bottomMessageText, SCREEN_W * bottomTextPos.x - bottom_text_w/2, SCREEN_H * bottomTextPos.y);
+
+	ofPopMatrix();	//end scale matrix
+
+	ofSetColor(0);
+	ofFill();
+	ofDrawRectangle(0, 0, ofGetWidth(), letter_box_h);
+	ofDrawRectangle(0, ofGetHeight()-letter_box_h, ofGetWidth(), letter_box_h);
 }
 
 //--------------------------------------------------------------
@@ -379,7 +397,7 @@ void ofApp::cycleSelection(int _oldSelection, int newSelection) {
 		icons[i].endPos = getIconPos(endOrder);
 
 		//dumb error checking
-		if ((icons[i].startPos.x < 0 && icons[i].endPos.x > ofGetWidth()) || (icons[i].startPos.x > ofGetWidth() && icons[i].endPos.x < 0)) {
+		if ((icons[i].startPos.x < 0 && icons[i].endPos.x > SCREEN_W) || (icons[i].startPos.x > SCREEN_W && icons[i].endPos.x < 0)) {
 			icons[i].startPos = icons[i].endPos;
 		}
 
@@ -406,13 +424,13 @@ int ofApp::getRelativeIconOrder(int iconID) {
 //0 is center
 ofVec2f ofApp::getIconPos(int slotNum) {
 	ofVec2f pos;
-	pos.y = ofGetHeight() * iconY - abs(slotNum) * ofGetHeight() * iconYSpacing;
+	pos.y = SCREEN_H * iconY - abs(slotNum) * SCREEN_H * iconYSpacing;
 	
 	float distPrc = (float)slotNum / 3.0;
 	float curvePrc = powf(abs(distPrc), iconSpacingCurve);
-	float spacing = ofGetWidth() * iconXSpacing;
+	float spacing = SCREEN_W * iconXSpacing;
 	if (slotNum < 0)	spacing *= -1;
-	pos.x = ofGetWidth() / 2 + curvePrc * spacing;
+	pos.x = SCREEN_W / 2 + curvePrc * spacing;
 
 	return pos;
 }
@@ -585,5 +603,5 @@ void ofApp::launchWeb(string url) {
 
 //--------------------------------------------------------------
 bool ofApp::isFullScreened() {
-	return ofGetHeight() == ofGetScreenHeight();
+	return SCREEN_H == ofGetScreenHeight();
 }

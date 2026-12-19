@@ -62,7 +62,7 @@
 		<KEY><VAL>358</VAL></KEY> <!--right arrow-->
 	</KEY_RIGHT>
 	
-	<CONFIRM_WITH_CLICK>TRUE</CONFIRM_WITH_CLICK>
+	<CONFIRM_WITH_CLICK>FALSE</CONFIRM_WITH_CLICK>
 	
 	
 	<!-- positions, 0-1 measured in screen % -->

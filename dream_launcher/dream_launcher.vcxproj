@@ -183,6 +183,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Background.hpp" />
+    <ClInclude Include="src\BasicInfo.h" />
     <ClInclude Include="src\BounceText.h" />
     <ClInclude Include="src\GameIcon.h" />
     <ClInclude Include="src\GameInfo.h" />

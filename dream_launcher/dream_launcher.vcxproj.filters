@@ -47,6 +47,9 @@
     <ClInclude Include="src\Background.hpp">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="src\BasicInfo.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="icon.rc" />

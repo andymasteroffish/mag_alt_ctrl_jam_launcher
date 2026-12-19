@@ -21,8 +21,8 @@ void GameIcon::draw(int outlineColHex) {
 	//float icon_h = 250;
 
 	//calculate alpha and scale based on position
-	float distFromCenter = abs(ofGetWidth() / 2 - pos.x);
-	float prcDistFromCenter = 1.0 - distFromCenter / (float)(ofGetWidth() / 2);
+	float distFromCenter = abs(SCREEN_W / 2 - pos.x);
+	float prcDistFromCenter = 1.0 - distFromCenter / (float)(SCREEN_W / 2);
 	float curvePrc = powf(prcDistFromCenter, 0.7);
 	float alpha = (1.0f - curvePrc) * 10 + 255 * curvePrc;
 	float scale = (1.0f - prcDistFromCenter) * 0.5 + prcDistFromCenter * 1.0;
